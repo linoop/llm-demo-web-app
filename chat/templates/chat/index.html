@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Demo Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'chat/styles.css' %}" />
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <h1>Groq LLM Chat Demo</h1>
+            <p>Django + free Groq model</p>
+        </header>
+
+        <section id="chat-window" class="chat-window" aria-live="polite"></section>
+
+        <form id="chat-form" class="chat-form">
+            {% csrf_token %}
+            <textarea id="message" rows="2" placeholder="Ask anything..." required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </main>
+
+    <script src="{% static 'chat/app.js' %}"></script>
+</body>
+</html>
